@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-bulk",
+  "version": "1.0.0",
+  "description": "Backend: Node/Express + BullMQ + WhatsApp Cloud API Frontend: Vite React UI Infra: Redis via Docker Compose",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "docker:up": "docker compose up -d",
+    "dev": "npm run docker:up && ./tools/ensure-env.sh && concurrently \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

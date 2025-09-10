@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: whatsapp-bulk-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WABA_ID
+        sync: false
+      - key: WEBHOOK_VERIFY_TOKEN
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://your-frontend.vercel.app
+      - key: DEFAULT_REGION
+        value: US
+      - key: SEND_CONCURRENCY
+        value: "8"
